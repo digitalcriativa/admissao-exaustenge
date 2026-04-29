@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Admissão – EXAUSTENGE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --orange: #00E37A;
+      --dark: #02231C;
+      --mid: #2a4a3e;
+      --light: #f0faf5;
+      --border: #c8e8dc;
+      --input-bg: #fff;
+      --input-focus: #f0faf5;
+      --accent-light: #e6f9f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: #e8f5f0;
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: var(--dark);
+      border-radius: 12px 12px 0 0;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-main {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: #7abfa0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-divider {
+      width: 2px;
+      height: 40px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .header-title {
+      flex: 1;
+    }
+
+    .header-title h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: #7abfa0;
+      margin-top: 2px;
+    }
+
+    .cnpj-badge {
+      background: rgba(0, 227, 122, 0.1);
+      border: 1px solid rgba(0, 227, 122, 0.3);
+      border-radius: 6px;
+      padding: 6px 12px;
+      text-align: right;
+    }
+
+    .cnpj-badge span:first-child {
+      display: block;
+      font-size: 10px;
+      color: #7abfa0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cnpj-badge span:last-child {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #00E37A;
+    }
+
+    /* BODY */
+    .form-body {
+      background: #fff;
+      padding: 32px;
+      border-left: 1px solid #e0e0e0;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--orange);
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--orange);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--dark);
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .grid-4 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .col-span-3 {
+      grid-column: span 3;
+    }
+
+    .col-span-4 {
+      grid-column: span 4;
+    }
+
+    /* FIELDS */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+    }
+
+    .field input,
+    .field select {
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: var(--input-bg);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--orange);
+      background: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.1);
+    }
+
+    .field input.preenchido {
+      border-color: #c8e6c9;
+      background: #f9fff9;
+    }
+
+    /* CHECKBOXES */
+    .check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      border-color: var(--orange);
+      background: var(--accent-light);
+    }
+
+    .check-item input[type="radio"],
+    .check-item input[type="checkbox"] {
+      accent-color: var(--orange);
+      width: 15px;
+      height: 15px;
+    }
+
+    .check-item.selected {
+      border-color: var(--orange);
+      background: var(--accent-light);
+      font-weight: 600;
+    }
+
+    /* INSTRUÇÃO LABEL */
+    .field-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label-group label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+    }
+
+    /* ADMISSÃO BLOCK */
+    .admissao-block {
+      background: #fff8f3;
+      border: 1.5px dashed var(--orange);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .admissao-block .section-header {
+      border-bottom-color: rgba(243, 112, 33, 0.3);
+      margin-bottom: 14px;
+    }
+
+    /* DOCUMENTOS LIST */
+    .docs-checklist {
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.8;
+      border: 1px solid #e8e8e8;
+    }
+
+    .docs-checklist label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 3px 0;
+    }
+
+    .docs-checklist input[type="checkbox"] {
+      accent-color: var(--orange);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* OBS */
+    .obs-box {
+      background: #fff9f0;
+      border-left: 3px solid var(--orange);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .obs-box strong {
+      color: var(--dark);
+    }
+
+    /* SIGNATURES */
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .sig-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sig-line {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-bottom: 2px solid var(--dark);
+      background: transparent;
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+    }
+
+    .sig-label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    .form-footer {
+      background: var(--dark);
+      border-radius: 0 0 12px 12px;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 11px 24px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #02231C;
+    }
+
+    .btn-primary:hover {
+      background: #00c468;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 227, 122, 0.1);
+      color: #00E37A;
+      border: 1px solid rgba(0, 227, 122, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 227, 122, 0.2);
+    }
+
+    .btn-success {
+      background: #00b35f;
+      color: #02231C;
+    }
+
+    .btn-success:hover {
+      background: #009950;
+      transform: translateY(-1px);
+    }
+
+    .footer-left {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      border-left: 4px solid #00E37A;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .app-wrapper {
+        max-width: 100%;
+      }
+
+      .form-footer {
+        display: none;
+      }
+
+      .app-header {
+        border-radius: 0;
+        background: #02231C !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .field input,
+      .field select {
+        border: 1px solid #ccc !important;
+      }
+
+      .admissao-block {
+        border: 1px dashed #00E37A !important;
+        background: #f0faf5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .section-icon {
+        background: #00E37A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .section-header {
+        border-bottom-color: #00E37A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .check-item.selected {
+        border-color: #00E37A !important;
+        background: #e6f9f1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .col-span-2,
+      .col-span-3,
+      .col-span-4 {
+        grid-column: span 1;
+      }
+
+      .signatures {
+        grid-template-columns: 1fr;
+      }
+
+      .form-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-left {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-wrapper">
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="logo-block">
+        <span class="logo-main">EXAUSTENGE</span>
+        <span class="logo-sub">Soluções Avançadas</span>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-title">
+        <h1>Ficha de Admissão de Funcionário</h1>
+        <p>Preencha todos os campos antes de imprimir</p>
+      </div>
+      <div class="cnpj-badge">
+        <span>CNPJ</span>
+        <span>55.683.754/0001-85</span>
+      </div>
+    </div>
+
+    <!-- FORM BODY -->
+    <div class="form-body" id="formBody">
+
+      <!-- 1. DADOS PESSOAIS -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+            </svg>
+          </div>
+          <span class="section-title">Dados Pessoais</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="field col-span-2">
+            <label>Nome Completo do Funcionário</label>
+            <input type="text" id="nome" placeholder="Nome completo">
+          </div>
+          <div class="field">
+            <label>Data de Nascimento</label>
+            <input type="date" id="dataNasc">
+          </div>
+          <div class="field">
+            <label>Município de Nascimento</label>
+            <input type="text" id="municipioNasc" placeholder="Cidade – UF">
+          </div>
+          <div class="field col-span-2">
+            <label>Nome da Mãe</label>
+            <input type="text" id="nomeMae" placeholder="Nome completo da mãe">
+          </div>
+          <div class="field col-span-2">
+            <label>Nome do Pai</label>
+            <input type="text" id="nomePai" placeholder="Nome completo do pai ou NÃO CONSTA">
+          </div>
+        </div>
+
+        <!-- Estado Civil -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Estado Civil</label>
+          <div class="check-group" id="estadoCivil">
+            <label class="check-item"><input type="radio" name="estadoCivil" value="solteiro"> Solteiro</label>
+            <label class="check-item"><input type="radio" name="estadoCivil" value="casado"> Casado</label>
+            <label class="check-item"><input type="radio" name="estadoCivil" value="divorciado"> Divorciado</label>
+            <label class="check-item"><input type="radio" name="estadoCivil" value="viuvo"> Viúvo</label>
+          </div>
+        </div>
+
+        <!-- Raça/Cor -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Raça / Cor</label>
+          <div class="check-group" id="racaCor">
+            <label class="check-item"><input type="radio" name="racaCor" value="Branca"> Branca</label>
+            <label class="check-item"><input type="radio" name="racaCor" value="Preta"> Preta</label>
+            <label class="check-item"><input type="radio" name="racaCor" value="Parda"> Parda</label>
+            <label class="check-item"><input type="radio" name="racaCor" value="Amarela"> Amarela</label>
+            <label class="check-item"><input type="radio" name="racaCor" value="Indígena"> Indígena</label>
+          </div>
+        </div>
+
+        <!-- Grau de Instrução -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Grau de Instrução</label>
+          <div class="check-group" id="grauInstrucao">
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="1g_incompleto"> 1º grau
+              incompleto</label>
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="1g_completo"> 1º grau
+              completo</label>
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="2g_incompleto"> 2º grau
+              incompleto</label>
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="2g_completo"> 2º grau
+              completo</label>
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="sup_incompleto"> Superior
+              incompleto</label>
+            <label class="check-item"><input type="radio" name="grauInstrucao" value="sup_completo"> Superior
+              completo</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ENDEREÇO E CONTATO -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+          </div>
+          <span class="section-title">Endereço e Contato</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="field col-span-2">
+            <label>Endereço (Rua / Av.)</label>
+            <input type="text" id="rua" placeholder="Logradouro">
+          </div>
+          <div class="field">
+            <label>Número</label>
+            <input type="text" id="numero" placeholder="Nº">
+          </div>
+          <div class="field">
+            <label>Bairro</label>
+            <input type="text" id="bairro" placeholder="Bairro">
+          </div>
+          <div class="field">
+            <label>Cidade</label>
+            <input type="text" id="cidade" placeholder="Cidade">
+          </div>
+          <div class="field">
+            <label>CEP</label>
+            <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+          </div>
+          <div class="field">
+            <label>Telefone</label>
+            <input type="text" id="telefone" placeholder="(XX) 9 XXXX-XXXX">
+          </div>
+          <div class="field col-span-2">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="email@exemplo.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. DOCUMENTOS -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8z" />
+            </svg>
+          </div>
+          <span class="section-title">Documentos</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label>RG</label>
+            <input type="text" id="rg" placeholder="Número do RG">
+          </div>
+          <div class="field">
+            <label>Data de Expedição RG</label>
+            <input type="date" id="rgData">
+          </div>
+          <div class="field">
+            <label>Órgão Expedidor</label>
+            <input type="text" id="rgOrgao" placeholder="Ex: SSP/SC">
+          </div>
+          <div class="field">
+            <label>CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+          </div>
+          <div class="field">
+            <label>PIS</label>
+            <input type="text" id="pis" placeholder="000.00000.00-0">
+          </div>
+          <div class="field">
+            <label>Cert. de Reservista</label>
+            <input type="text" id="reservista" placeholder="Número">
+          </div>
+          <div class="field">
+            <label>Carteira de Trabalho – Série</label>
+            <input type="text" id="ctpsSerie" placeholder="Serie">
+          </div>
+          <div class="field">
+            <label>Carteira de Trabalho – Nº</label>
+            <input type="text" id="ctpsNum" placeholder="Número">
+          </div>
+          <div class="field">
+            <label>Título de Eleitor</label>
+            <input type="text" id="tituloEleitor" placeholder="Número">
+          </div>
+          <div class="field">
+            <label>Zona Eleitoral</label>
+            <input type="text" id="zona" placeholder="Zona">
+          </div>
+          <div class="field">
+            <label>Seção Eleitoral</label>
+            <input type="text" id="secao" placeholder="Sessão">
+          </div>
+          <div class="field">
+            <label>CNH Nº</label>
+            <input type="text" id="cnhNum" placeholder="Número">
+          </div>
+        </div>
+
+        <!-- CNH Categorias -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Categoria CNH</label>
+          <div class="check-group" id="cnhCat">
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="A"> A</label>
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="B"> B</label>
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="C"> C</label>
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="D"> D</label>
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="E"> E</label>
+            <label class="check-item"><input type="checkbox" name="cnhCat" value="N/A"> Sem CNH</label>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label>Validade CNH</label>
+            <input type="date" id="cnhValidade">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. DADOS DE ADMISSÃO -->
+      <div class="section admissao-block">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.06 15.73 0 13 0c-1.58 0-2.95.79-3.82 1.98L8 3.45l-1.18-1.47C5.95.79 4.58 0 3 0 .27 0-2 2.06-2 4.64c0 .48.11.92.18 1.36H-4v14h24V6zm-7.09 11.5L12 16.62l-.91.88L9 15.37l.91-.88L9 13.62l.91-.87L12 14.62l2.09-1.87.91.87-.91.88.91.87zm1.09-5.5h-4V9h4v3z" />
+            </svg>
+          </div>
+          <span class="section-title">Dados para Admissão <small
+              style="font-size:11px;font-weight:400;color:#888;letter-spacing:0;">(preenchimento pela
+              empresa)</small></span>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label>Data de Admissão</label>
+            <input type="date" id="dataAdmissao">
+          </div>
+          <div class="field col-span-2">
+            <label>Função</label>
+            <input type="text" id="funcao" placeholder="Cargo / função">
+          </div>
+          <div class="field">
+            <label>CBO</label>
+            <input type="text" id="cbo" placeholder="0000-00">
+          </div>
+          <div class="field">
+            <label>Salário (R$)</label>
+            <input type="text" id="salario" placeholder="0.000,00">
+          </div>
+          <div class="field">
+            <label>Horário de Trabalho</label>
+            <input type="text" id="horario" placeholder="Ex: 08:00–17:00">
+          </div>
+          <div class="field">
+            <label>Intervalo – Das</label>
+            <input type="time" id="intervaloIni">
+          </div>
+          <div class="field">
+            <label>Intervalo – Às</label>
+            <input type="time" id="intervaloFim">
+          </div>
+        </div>
+
+        <!-- Contrato de Experiência -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Contrato de Experiência</label>
+          <div class="check-group" id="contratoExp">
+            <label class="check-item"><input type="radio" name="contratoExp" value="30d"> 30 dias + prorrogação</label>
+            <label class="check-item"><input type="radio" name="contratoExp" value="45d"> 45 dias + prorrogação 45
+              dias</label>
+            <label class="check-item"><input type="radio" name="contratoExp" value="90d"> 90 dias</label>
+            <label class="check-item"><input type="radio" name="contratoExp" value="sem"> Sem contrato de
+              experiência</label>
+          </div>
+        </div>
+
+        <!-- Vale Transporte -->
+        <div class="field-label-group" style="margin-top:14px;">
+          <label>Vale Transporte</label>
+          <div class="check-group" id="valeTransporte">
+            <label class="check-item"><input type="radio" name="valeTransporte" value="sim"> Sim</label>
+            <label class="check-item"><input type="radio" name="valeTransporte" value="nao"> Não</label>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:14px;">
+          <div class="field">
+            <label>Linha (Vale Transporte)</label>
+            <input type="text" id="vtLinha" placeholder="Linha / itinerário">
+          </div>
+          <div class="field">
+            <label>Valor Passagem (R$)</label>
+            <input type="text" id="vtValor" placeholder="0,00">
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. DOCUMENTOS PARA ENVIAR -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </div>
+          <span class="section-title">Checklist – Documentos para Escritório Contábil</span>
+        </div>
+        <div class="docs-checklist">
+          <label><input type="checkbox"> Exame médico admissional</label>
+          <label><input type="checkbox"> Carteira de Trabalho Digital</label>
+          <label><input type="checkbox"> Dados Cadastrais CNIS (meu.inss.gov.br)</label>
+          <label><input type="checkbox"> Cópia do RG</label>
+          <label><input type="checkbox"> Cópia do CPF</label>
+          <label><input type="checkbox"> Cópia do Título de Eleitor</label>
+          <label><input type="checkbox"> Certificado de Reservista</label>
+          <label><input type="checkbox"> Certidão de Nascimento dos filhos menores de 14 anos + CPF</label>
+          <label><input type="checkbox"> Comprovante de Residência</label>
+        </div>
+        <div class="obs-box">
+          <strong>⚠ Observação:</strong> O registro do funcionário será realizado <strong>48 horas</strong> após o
+          recebimento de todos os documentos. O exame admissional é <strong>obrigatório</strong> ser realizado com data
+          anterior ao da admissão.
+        </div>
+      </div>
+
+      <!-- 6. ASSINATURAS -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 1.83H5v-.75l9.06-9.06.75.75-9.06 9.06H5.92zM20.71 5.63l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83a1 1 0 0 0 0-1.41z" />
+            </svg>
+          </div>
+          <span class="section-title">Assinaturas</span>
+        </div>
+        <div class="signatures">
+          <div class="sig-box">
+            <input class="sig-line" type="text" placeholder="Assinatura do Empregador">
+            <span class="sig-label">Ass. Empregador</span>
+          </div>
+          <div class="sig-box">
+            <input class="sig-line" type="text" placeholder="Assinatura do Empregado">
+            <span class="sig-label">Ass. Empregado</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /form-body -->
+
+    <!-- FOOTER -->
+    <div class="form-footer">
+      <div class="footer-left">
+        <button class="btn btn-secondary" onclick="limparForm()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+          Limpar
+        </button>
+      </div>
+      <button class="btn btn-primary" id="btnPDF" onclick="gerarPDF()">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+        </svg>
+        Baixar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    // ── Highlight radio/checkbox ──────────────────────────────
+    document.querySelectorAll('.check-item input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        if (inp.type === 'radio') {
+          document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => {
+            r.closest('.check-item').classList.remove('selected');
+          });
+        }
+        if (inp.checked) inp.closest('.check-item').classList.add('selected');
+        else inp.closest('.check-item').classList.remove('selected');
+      });
+    });
+
+    // ── Máscaras ──────────────────────────────────────────────
+    document.getElementById('cep').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5, 8);
+      e.target.value = v;
+    });
+    document.getElementById('cpf').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 3) v = v.slice(0, 3) + '.' + v.slice(3);
+      if (v.length > 7) v = v.slice(0, 7) + '.' + v.slice(7);
+      if (v.length > 11) v = v.slice(0, 11) + '-' + v.slice(11, 13);
+      e.target.value = v;
+    });
+
+    // ── Utilitários ───────────────────────────────────────────
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function limparForm() {
+      if (!confirm('Deseja limpar todos os campos?')) return;
+      document.querySelectorAll('input[type="text"], input[type="date"], input[type="email"], input[type="time"]').forEach(i => {
+        i.value = '';
+        i.classList.remove('preenchido');
+      });
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => {
+        i.checked = false;
+        i.closest('.check-item')?.classList.remove('selected');
+      });
+    }
+
+    function val(id) { return document.getElementById(id)?.value?.trim() || '—'; }
+    function radio(name) { return document.querySelector(`input[name="${name}"]:checked`)?.value || '—'; }
+    function checks(name) {
+      const v = [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value).join(', ');
+      return v || '—';
+    }
+    function fmtDate(str) {
+      if (!str || str === '—') return '—';
+      const [y, m, d] = str.split('-');
+      return d && m && y ? `${d}/${m}/${y}` : str;
+    }
+
+    // ── Geração do PDF ────────────────────────────────────────
+    function gerarPDF() {
+      const nome = val('nome');
+      if (nome === '—') { showToast('⚠ Preencha pelo menos o Nome antes de gerar o PDF.'); return; }
+
+      const btn = document.getElementById('btnPDF');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Gerando...';
+
+      try {
+        const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+        const PW = 210, ML = 14, MR = 14, CW = PW - ML - MR;
+        let y = 0;
+
+        // ── Paleta ──
+        const GREEN = [0, 227, 122];
+        const DARK = [2, 35, 28];
+        const WHITE = [255, 255, 255];
+        const LGRAY = [245, 250, 248];
+        const BORDER = [200, 232, 220];
+        const MGRAY = [100, 130, 120];
+
+        // ─────────────────────────────────────────────────────
+        // HEADER
+        // ─────────────────────────────────────────────────────
+        doc.setFillColor(...DARK);
+        doc.rect(0, 0, PW, 28, 'F');
+
+        // Barra verde lateral
+        doc.setFillColor(...GREEN);
+        doc.rect(0, 0, 4, 28, 'F');
+
+        // Logo texto
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.setTextColor(...GREEN);
+        doc.text('EXAUSTENGE', ML + 2, 11);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        doc.setTextColor(150, 190, 170);
+        doc.text('SOLUCOES AVANCADAS LTDA', ML + 2, 16);
+        doc.text('CNPJ: 55.683.754/0001-85', ML + 2, 20.5);
+
+        // Título direita
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(...WHITE);
+        doc.text('FICHA DE ADMISSAO DE FUNCIONARIO', PW - MR, 13, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(150, 190, 170);
+        doc.text('Gerado em: ' + new Date().toLocaleDateString('pt-BR'), PW - MR, 19, { align: 'right' });
+
+        y = 34;
+
+        // ─────────────────────────────────────────────────────
+        // Função auxiliar: cabeçalho de seção
+        // ─────────────────────────────────────────────────────
+        function sectionHeader(title) {
+          // fundo escuro
+          doc.setFillColor(...DARK);
+          doc.rect(ML, y, CW, 7, 'F');
+          // barra verde esquerda
+          doc.setFillColor(...GREEN);
+          doc.rect(ML, y, 2.5, 7, 'F');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8);
+          doc.setTextColor(...GREEN);
+          doc.text(title.toUpperCase(), ML + 5, y + 4.8);
+          y += 10;
+        }
+
+        // ─────────────────────────────────────────────────────
+        // Função auxiliar: linha de campo (label + valor)
+        // ─────────────────────────────────────────────────────
+        function fieldRow(fields, shade) {
+          // fields: [{label, value, w?}]  w em mm (soma deve = CW)
+          const rowH = 9;
+          if (shade) {
+            doc.setFillColor(...LGRAY);
+            doc.rect(ML, y, CW, rowH, 'F');
+          }
+          doc.setDrawColor(...BORDER);
+          doc.setLineWidth(0.2);
+          doc.rect(ML, y, CW, rowH);
+
+          let x = ML;
+          fields.forEach((f, idx) => {
+            const w = f.w || CW / fields.length;
+            // divisor entre campos
+            if (idx > 0) {
+              doc.setDrawColor(...BORDER);
+              doc.line(x, y, x, y + rowH);
+            }
+            // label
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(6);
+            doc.setTextColor(...MGRAY);
+            doc.text(f.label.toUpperCase(), x + 2, y + 3.2);
+            // valor
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...DARK);
+            const maxW = w - 4;
+            const txt = doc.splitTextToSize(f.value, maxW)[0] || f.value;
+            doc.text(txt, x + 2, y + 7.2);
+            x += w;
+          });
+          y += rowH;
+        }
+
+        // ─────────────────────────────────────────────────────
+        // Função auxiliar: bloco de checkboxes inline
+        // ─────────────────────────────────────────────────────
+        function checkRow(label, options, selected) {
+          const rowH = 9;
+          doc.setFillColor(...LGRAY);
+          doc.rect(ML, y, CW, rowH, 'F');
+          doc.setDrawColor(...BORDER);
+          doc.rect(ML, y, CW, rowH);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(6);
+          doc.setTextColor(...MGRAY);
+          doc.text(label.toUpperCase(), ML + 2, y + 3.2);
+
+          let cx = ML + 2;
+          const startX = ML + 38;
+          cx = startX;
+          options.forEach(opt => {
+            const isOn = selected.toLowerCase().includes(opt.toLowerCase());
+            // caixinha
+            doc.setDrawColor(...DARK);
+            doc.setLineWidth(0.3);
+            doc.rect(cx, y + 3, 3.5, 3.5);
+            if (isOn) {
+              doc.setFillColor(...GREEN);
+              doc.rect(cx, y + 3, 3.5, 3.5, 'F');
+              doc.setTextColor(...DARK);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(7);
+              doc.text('✓', cx + 0.5, y + 6);
+            }
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(...DARK);
+            doc.text(opt, cx + 4.5, y + 6.5);
+            cx += doc.getTextWidth(opt) + 10;
+          });
+          y += rowH;
+        }
+
+        // ─────────────────────────────────────────────────────
+        // Função auxiliar: verificar espaço e adicionar página
+        // ─────────────────────────────────────────────────────
+        function checkPage(needed) {
+          if (y + needed > 280) {
+            doc.addPage();
+            y = 14;
+          }
+        }
+
+        // ═════════════════════════════════════════════════════
+        // 1. DADOS PESSOAIS
+        // ═════════════════════════════════════════════════════
+        sectionHeader('1. Dados Pessoais');
+
+        const shade = (n) => n % 2 === 0;
+
+        fieldRow([{ label: 'Nome Completo do Funcionário', value: val('nome') }], false);
+        fieldRow([
+          { label: 'Data de Nascimento', value: fmtDate(val('dataNasc')), w: 50 },
+          { label: 'Município de Nascimento', value: val('municipioNasc'), w: CW - 50 }
+        ], true);
+        fieldRow([{ label: 'Nome da Mãe', value: val('nomeMae') }], false);
+        fieldRow([{ label: 'Nome do Pai', value: val('nomePai') }], true);
+
+        checkRow('Estado Civil', ['Solteiro', 'Casado', 'Divorciado', 'Viuvo'], radio('estadoCivil'));
+        checkRow('Raca / Cor', ['Branca', 'Preta', 'Parda', 'Amarela', 'Indigena'], radio('racaCor'));
+        checkRow('Grau de Instrucao', ['1o grau incompleto', '1o grau completo', '2o grau incompleto', '2o grau completo', 'Superior incompleto', 'Superior completo'], radio('grauInstrucao'));
+
+        y += 4;
+
+        // ═════════════════════════════════════════════════════
+        // 2. ENDEREÇO E CONTATO
+        // ═════════════════════════════════════════════════════
+        checkPage(70);
+        sectionHeader('2. Endereco e Contato');
+
+        fieldRow([
+          { label: 'Endereco', value: val('rua'), w: 110 },
+          { label: 'Numero', value: val('numero'), w: CW - 110 }
+        ], false);
+        fieldRow([
+          { label: 'Bairro', value: val('bairro'), w: 60 },
+          { label: 'Cidade', value: val('cidade'), w: 60 },
+          { label: 'CEP', value: val('cep'), w: CW - 120 }
+        ], true);
+        fieldRow([
+          { label: 'Telefone', value: val('telefone'), w: 60 },
+          { label: 'E-mail', value: val('email'), w: CW - 60 }
+        ], false);
+
+        y += 4;
+
+        // ═════════════════════════════════════════════════════
+        // 3. DOCUMENTOS
+        // ═════════════════════════════════════════════════════
+        checkPage(90);
+        sectionHeader('3. Documentos');
+
+        fieldRow([
+          { label: 'RG', value: val('rg'), w: 50 },
+          { label: 'Data de Expedicao', value: fmtDate(val('rgData')), w: 45 },
+          { label: 'Orgao Expedidor', value: val('rgOrgao'), w: CW - 95 }
+        ], false);
+        fieldRow([
+          { label: 'CPF', value: val('cpf'), w: 60 },
+          { label: 'PIS', value: val('pis'), w: CW - 60 }
+        ], true);
+        fieldRow([
+          { label: 'CTPS Serie', value: val('ctpsSerie'), w: 45 },
+          { label: 'CTPS Numero', value: val('ctpsNum'), w: 50 },
+          { label: 'Cert. de Reservista', value: val('reservista'), w: CW - 95 }
+        ], false);
+        fieldRow([
+          { label: 'Titulo de Eleitor', value: val('tituloEleitor'), w: 60 },
+          { label: 'Zona', value: val('zona'), w: 30 },
+          { label: 'Secao', value: val('secao'), w: CW - 90 }
+        ], true);
+        fieldRow([
+          { label: 'CNH Numero', value: val('cnhNum'), w: 60 },
+          { label: 'Categorias', value: checks('cnhCat'), w: 50 },
+          { label: 'Validade CNH', value: fmtDate(val('cnhValidade')), w: CW - 110 }
+        ], false);
+
+        y += 4;
+
+        // ═════════════════════════════════════════════════════
+        // 4. DADOS PARA ADMISSÃO
+        // ═════════════════════════════════════════════════════
+        checkPage(90);
+
+        // Bloco fundo especial
+        doc.setFillColor(2, 35, 28);
+        doc.rect(ML, y, CW, 7, 'F');
+        doc.setFillColor(...GREEN);
+        doc.rect(ML, y, 2.5, 7, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.setTextColor(...GREEN);
+        doc.text('4. DADOS PARA ADMISSAO', ML + 5, y + 4.8);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.5);
+        doc.setTextColor(150, 190, 170);
+        doc.text('(preenchimento pela empresa)', ML + 72, y + 4.8);
+        y += 10;
+
+        // Fundo levemente verde para o bloco
+        doc.setFillColor(230, 249, 241);
+        doc.rect(ML, y, CW, 54, 'F');
+        doc.setDrawColor(...BORDER);
+        doc.rect(ML, y, CW, 54);
+        y += 0; // não avança, os fieldRows vão preencher
+
+        fieldRow([
+          { label: 'Data de Admissao', value: fmtDate(val('dataAdmissao')), w: 50 },
+          { label: 'Funcao', value: val('funcao'), w: CW - 50 }
+        ], false);
+        fieldRow([
+          { label: 'CBO', value: val('cbo'), w: 40 },
+          { label: 'Salario (R$)', value: val('salario'), w: 50 },
+          { label: 'Horario de Trabalho', value: val('horario'), w: CW - 90 }
+        ], true);
+        fieldRow([
+          { label: 'Intervalo Das', value: val('intervaloIni'), w: 45 },
+          { label: 'Intervalo Ate', value: val('intervaloFim'), w: CW - 45 }
+        ], false);
+
+        checkRow('Contrato de Experiencia', ['30 dias + prorroga', '45 dias + prorroga 45 dias', '90 dias', 'Sem contrato'], radio('contratoExp'));
+        checkRow('Vale Transporte', ['Sim', 'Nao'], radio('valeTransporte'));
+
+        fieldRow([
+          { label: 'Linha VT', value: val('vtLinha'), w: 100 },
+          { label: 'Valor Passagem (R$)', value: val('vtValor'), w: CW - 100 }
+        ], true);
+
+        y += 4;
+
+        // ═════════════════════════════════════════════════════
+        // 5. CHECKLIST DOCUMENTOS
+        // ═════════════════════════════════════════════════════
+        checkPage(60);
+        sectionHeader('5. Checklist – Documentos para Escritorio Contabil');
+
+        const docItems = [
+          'Exame medico admissional',
+          'Carteira de Trabalho Digital',
+          'Dados Cadastrais CNIS (meu.inss.gov.br)',
+          'Copia do RG',
+          'Copia do CPF',
+          'Copia do Titulo de Eleitor',
+          'Certificado de Reservista',
+          'Certidao de Nascimento dos filhos menores de 14 anos + CPF',
+          'Comprovante de Residencia',
+        ];
+
+        const checkedDocs = [...document.querySelectorAll('.docs-checklist input:checked')]
+          .map(i => i.closest('label').textContent.trim());
+
+        // duas colunas
+        const colW = CW / 2;
+        docItems.forEach((item, idx) => {
+          if (idx % 2 === 0) {
+            if (idx > 0) y += 7;
+            checkPage(8);
+          }
+          const cx = ML + (idx % 2 === 0 ? 0 : colW);
+          const cy = y;
+          const isChecked = checkedDocs.some(d => d.toLowerCase().includes(item.slice(0, 12).toLowerCase()));
+
+          doc.setDrawColor(...DARK);
+          doc.setLineWidth(0.3);
+          doc.rect(cx + 2, cy, 3.5, 3.5);
+          if (isChecked) {
+            doc.setFillColor(...GREEN);
+            doc.rect(cx + 2, cy, 3.5, 3.5, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7);
+            doc.setTextColor(...DARK);
+            doc.text('✓', cx + 2.5, cy + 3);
+          }
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(...DARK);
+          doc.text(item, cx + 7, cy + 3);
+        });
+
+        y += 12;
+
+        // OBS
+        checkPage(18);
+        doc.setFillColor(255, 248, 230);
+        doc.setDrawColor(243, 160, 0);
+        doc.setLineWidth(0.4);
+        doc.rect(ML, y, CW, 14, 'FD');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(120, 80, 0);
+        doc.text('OBSERVACAO:', ML + 3, y + 5);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        doc.setTextColor(80, 60, 0);
+        doc.text('O registro do funcionario sera realizado 48 horas apos o recebimento de todos os documentos.', ML + 3, y + 9.5);
+        doc.text('O exame admissional e obrigatorio ser realizado com data ANTERIOR ao da admissao.', ML + 3, y + 13);
+        y += 18;
+
+        // ═════════════════════════════════════════════════════
+        // 6. ASSINATURAS
+        // ═════════════════════════════════════════════════════
+        checkPage(30);
+        sectionHeader('6. Assinaturas');
+
+        const sigW = (CW - 10) / 2;
+        // Empregador
+        doc.setDrawColor(...DARK);
+        doc.setLineWidth(0.4);
+        doc.line(ML, y + 14, ML + sigW, y + 14);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        doc.setTextColor(...MGRAY);
+        doc.text('Assinatura do Empregador', ML + sigW / 2, y + 18, { align: 'center' });
+
+        // Empregado
+        doc.line(ML + sigW + 10, y + 14, ML + CW, y + 14);
+        doc.text('Assinatura do Empregado', ML + sigW + 10 + sigW / 2, y + 18, { align: 'center' });
+
+        y += 24;
+
+        // ─────────────────────────────────────────────────────
+        // RODAPÉ em todas as páginas
+        // ─────────────────────────────────────────────────────
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setFillColor(...DARK);
+          doc.rect(0, 288, PW, 9, 'F');
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(6.5);
+          doc.setTextColor(150, 190, 170);
+          doc.text('EXAUSTENGE SOLUCOES AVANCADAS LTDA  |  CNPJ 55.683.754/0001-85  |  Florianopolis, SC', PW / 2, 293.5, { align: 'center' });
+          doc.setTextColor(...GREEN);
+          doc.text(`Pagina ${p} / ${totalPages}`, PW - MR, 293.5, { align: 'right' });
+        }
+
+        // ─────────────────────────────────────────────────────
+        // SALVAR
+        // ─────────────────────────────────────────────────────
+        const nomeSanitizado = val('nome').replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_');
+        doc.save(`Ficha_Admissao_${nomeSanitizado}.pdf`);
+        showToast('✔ PDF gerado com sucesso!');
+
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao gerar PDF. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar PDF';
+      }
+    }
+  </script>
+</body>
+
+</html>
